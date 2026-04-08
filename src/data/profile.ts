@@ -1,7 +1,7 @@
 ﻿import { FaFacebookF, FaGithub, FaLinkedinIn } from "react-icons/fa";
 import type { ProfileData } from "../types/portfolio";
 
-const fullName = "Nguyễn Thành Ngọc";
+const fullName = "Nguyen Thanh Ngoc";
 
 export const profileData: ProfileData = {
   fullName,
@@ -30,8 +30,8 @@ export const profileData: ProfileData = {
     location: "Ho Chi Minh City, Vietnam",
   },
   socialLinks: [
-    { label: "GitHub", href: "https://github.com", icon: FaGithub },
+    { label: "GitHub", href: "https://github.com/NTNgoc204", icon: FaGithub },
     { label: "LinkedIn", href: "https://linkedin.com", icon: FaLinkedinIn },
-    { label: "Facebook", href: "https://facebook.com", icon: FaFacebookF },
+    { label: "Facebook", href: "https://www.facebook.com/thanh.ngoc.44488", icon: FaFacebookF },
   ],
 };
