@@ -8,7 +8,6 @@ import {
   Sparkles,
 } from "lucide-react";
 import { profileData } from "../../data/profile";
-import { skillsData } from "../../data/skills";
 import { timelineData } from "../../data/timeline";
 
 type QuickInfoItem = {
@@ -115,41 +114,6 @@ function AboutPage() {
             </div>
           </motion.div>
         </div>
-
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="mb-32"
-        >
-          <h2 className="text-4xl font-bold text-white text-center mb-12">Technical Skills</h2>
-          <div className="grid md:grid-cols-2 gap-8">
-            {skillsData.map((skill, index) => (
-              <motion.div
-                key={skill.name}
-                initial={{ opacity: 0, x: -30 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.4, delay: index * 0.1 }}
-              >
-                <div className="flex justify-between items-center mb-3">
-                  <span className="text-white font-medium">{skill.name}</span>
-                  <span className="text-slate-400">{skill.level}%</span>
-                </div>
-                <div className="h-3 bg-slate-800 rounded-full overflow-hidden">
-                  <motion.div
-                    initial={{ width: 0 }}
-                    whileInView={{ width: `${skill.level}%` }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 1, delay: index * 0.1 + 0.3 }}
-                    className={`h-full bg-gradient-to-r ${skill.gradient} rounded-full`}
-                  />
-                </div>
-              </motion.div>
-            ))}
-          </div>
-        </motion.div>
 
         <motion.div
           initial={{ opacity: 0, y: 30 }}

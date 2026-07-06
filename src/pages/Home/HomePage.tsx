@@ -1,11 +1,8 @@
-﻿import { motion } from "framer-motion";
-import { ArrowRight, ExternalLink, GitBranch } from "lucide-react";
+import { motion } from "framer-motion";
+import { ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import { profileData } from "../../data/profile";
-import { projectsData } from "../../data/projects";
 import { techStackData } from "../../data/techStack";
-
-const featuredProjects = projectsData.filter((project) => project.featured).slice(0, 3);
 
 function HomePage() {
   return (
@@ -119,89 +116,6 @@ function HomePage() {
         </div>
       </section>
 
-      <section className="pb-24">
-        <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.45 }}
-            className="mb-10 text-center"
-          >
-            <h2 className="mb-4 text-4xl font-bold text-white">Featured Projects</h2>
-            <p className="text-slate-400">Some things I have built recently.</p>
-          </motion.div>
-
-          <div className="grid gap-7 md:grid-cols-2 xl:grid-cols-3">
-            {featuredProjects.map((project, index) => (
-              <motion.article
-                key={project.id}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.4, delay: index * 0.08 }}
-                className="group overflow-hidden rounded-2xl border border-slate-800 bg-slate-900"
-              >
-                <div className="relative h-52 overflow-hidden">
-                  <img
-                    src={project.image}
-                    alt={project.title}
-                    className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
-                  />
-                  <div className="absolute inset-0 bg-linear-to-t from-slate-900 via-slate-900/20 to-transparent" />
-                </div>
-
-                <div className="space-y-4 p-6">
-                  <h3 className="text-xl font-semibold text-white">{project.title}</h3>
-                  <p className="text-sm leading-relaxed text-slate-400">{project.description}</p>
-
-                  <div className="flex flex-wrap gap-2">
-                    {project.tags.map((tag) => (
-                      <span
-                        key={`${project.id}-${tag}`}
-                        className="rounded-lg border border-slate-700 bg-slate-800 px-3 py-1 text-xs text-slate-300"
-                      >
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
-
-                  <div className="flex items-center gap-4 pt-2">
-                    <a
-                      href={project.demoLink}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-sm text-blue-300 transition hover:text-blue-200"
-                    >
-                      <ExternalLink size={16} />
-                      Live Demo
-                    </a>
-                    <a
-                      href={project.githubLink}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-sm text-slate-300 transition hover:text-white"
-                    >
-                      <GitBranch size={16} />
-                      View Code
-                    </a>
-                  </div>
-                </div>
-              </motion.article>
-            ))}
-          </div>
-
-          <div className="mt-12 text-center">
-            <Link
-              to="/projects"
-              className="inline-flex items-center gap-2 rounded-full border border-slate-700 px-6 py-3 text-sm font-medium text-white transition hover:border-slate-600 hover:bg-slate-900"
-            >
-              View All Projects
-              <ArrowRight size={16} />
-            </Link>
-          </div>
-        </div>
-      </section>
     </div>
   );
 }

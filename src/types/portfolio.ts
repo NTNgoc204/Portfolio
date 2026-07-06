@@ -1,4 +1,4 @@
-﻿import type { LucideIcon } from "lucide-react";
+import type { LucideIcon } from "lucide-react";
 import type { IconType } from "react-icons";
 
 export interface SocialLink {
@@ -33,9 +33,13 @@ export interface ProjectItem {
   description: string;
   image: string;
   tags: string[];
-  demoLink: string;
-  githubLink: string;
+  demoLink?: string;
+  githubLink?: string;
   featured: boolean;
+  role?: string;
+  duration?: string;
+  bullets?: string[];
+  isPrivateGithub?: boolean;
 }
 
 export interface ContactInfo {

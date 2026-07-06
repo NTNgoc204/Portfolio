@@ -52,7 +52,7 @@ function Header() {
 
         <div className="ml-auto hidden items-center gap-2 md:flex">
           <a
-            href="/resume.pdf"
+            href="https://drive.google.com/file/d/1PwrIkvE6aJLTlx7qt7cw-YcoTgS2bkOY/view?usp=sharing"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 rounded-full bg-linear-to-r from-blue-600 to-purple-600 px-4 py-2 text-sm font-medium text-white transition hover:from-blue-500 hover:to-purple-500"
@@ -109,7 +109,7 @@ function Header() {
 
               <div className="flex gap-2 pt-2">
                 <a
-                  href="/resume.pdf"
+                  href="https://drive.google.com/file/d/1PwrIkvE6aJLTlx7qt7cw-YcoTgS2bkOY/view?usp=sharing"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex-1 rounded-lg bg-linear-to-r from-blue-600 to-purple-600 px-4 py-2.5 text-center text-sm font-medium text-white"

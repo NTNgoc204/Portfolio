@@ -1,4 +1,4 @@
-﻿import { FaFacebookF, FaGithub, FaLinkedinIn } from "react-icons/fa";
+import { FaFacebookF, FaGithub, FaLinkedinIn } from "react-icons/fa";
 import type { ProfileData } from "../types/portfolio";
 
 const fullName = "Nguyen Thanh Ngoc";
@@ -25,8 +25,8 @@ export const profileData: ProfileData = {
   internship: "OJT Internship at FPT Software",
   interests: ["UI/UX Design", "Open Source", "Problem Solving", "Learning", "Tech Blogs", "Clean Code"],
   contact: {
-    email: "hello.alex@example.com",
-    phone: "+84 987 654 321",
+    email: "ngocnt12122004@gmail.com",
+    phone: "+84 396 470 974",
     location: "Ho Chi Minh City, Vietnam",
   },
   socialLinks: [
