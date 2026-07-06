@@ -1,76 +1,56 @@
-﻿import type { ProjectItem } from "../types/portfolio";
+import type { ProjectItem } from "../types/portfolio";
+import logo4S from "../assets/4s_logo.png";
 
 export const projectsData: ProjectItem[] = [
   {
     id: 1,
-    title: "E-Commerce Platform",
+    title: "Franchise Store | Frontend",
     description:
-      "Modern shopping experience with cart management, smart filtering, and mobile-first UI.",
+      "A franchise retail store system focusing on frontend architecture design and dynamic business data flows.",
     image:
-      "https://images.unsplash.com/photo-1557821552-17105176677c?w=1400&auto=format&fit=crop",
-    tags: ["React", "Tailwind CSS", "Context API"],
-    demoLink: "https://example.com/demo/ecommerce",
-    githubLink: "https://github.com/example/ecommerce",
+      "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=1400&auto=format&fit=crop",
+    tags: ["React", "HTML", "CSS", "GitHub", "API Integration", "Responsive Design"],
+    githubLink: "https://github.com/NTNgoc204/FranchiseStore-FE",
     featured: true,
+    role: "Frontend Developer (Lead)",
+    duration: "Jan 2026 - Mar 2026",
+    bullets: [
+      "Designed and structured the frontend architecture for the project",
+      "Developed user interfaces using React, HTML, and CSS",
+      "Implemented responsive design for multiple screen sizes",
+      "Collaborated with backend APIs for dynamic data handling",
+      "Managed and maintained the frontend repository on GitHub"
+    ]
   },
   {
     id: 2,
-    title: "Weather Dashboard",
+    title: "AI Career Guidance Platform | Frontend",
     description:
-      "Real-time weather app with location search, hourly insights, and 7-day forecast cards.",
-    image:
-      "https://images.unsplash.com/photo-1592210454359-9043f067919b?w=1400&auto=format&fit=crop",
-    tags: ["React", "API Integration", "Chart.js"],
-    demoLink: "https://example.com/demo/weather",
-    githubLink: "https://github.com/example/weather",
+      "An AI-powered career orientation platform helping students find careers, search for universities, and perform online payments.",
+    image: logo4S,
+    tags: [
+      "React",
+      "Vite",
+      "Tailwind CSS",
+      "Redux Toolkit",
+      "Redux-Saga",
+      "SignalR",
+      "REST API",
+      "VietQR",
+      "PayOS",
+      "RBAC"
+    ],
+    githubLink: "https://github.com/NTNgoc204/4S_FE",
+    demoLink: "https://4s-company.vercel.app/",
     featured: true,
-  },
-  {
-    id: 3,
-    title: "Task Manager Pro",
-    description:
-      "Kanban productivity board with drag-and-drop interactions, labels, and local persistence.",
-    image:
-      "https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?w=1400&auto=format&fit=crop",
-    tags: ["React", "DnD", "LocalStorage"],
-    demoLink: "https://example.com/demo/tasks",
-    githubLink: "https://github.com/example/tasks",
-    featured: true,
-  },
-  {
-    id: 4,
-    title: "Portfolio Template",
-    description:
-      "Reusable personal website template with smooth transitions and modern section layouts.",
-    image:
-      "https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?w=1400&auto=format&fit=crop",
-    tags: ["HTML", "CSS", "JavaScript"],
-    demoLink: "https://example.com/demo/portfolio-template",
-    githubLink: "https://github.com/example/portfolio-template",
-    featured: false,
-  },
-  {
-    id: 5,
-    title: "Recipe Finder",
-    description:
-      "Recipe discovery app with multi-criteria filters, saved favorites, and clean card browsing.",
-    image:
-      "https://images.unsplash.com/photo-1495521821757-a1efb6729352?w=1400&auto=format&fit=crop",
-    tags: ["React", "REST API", "Responsive"],
-    demoLink: "https://example.com/demo/recipes",
-    githubLink: "https://github.com/example/recipes",
-    featured: false,
-  },
-  {
-    id: 6,
-    title: "SaaS Landing Page",
-    description:
-      "Conversion-focused landing page with hero metrics, pricing highlights, and FAQ section.",
-    image:
-      "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1400&auto=format&fit=crop",
-    tags: ["Tailwind", "Animation", "Marketing"],
-    demoLink: "https://example.com/demo/saas",
-    githubLink: "https://github.com/example/saas-landing",
-    featured: false,
-  },
+    role: "Frontend Developer (Lead)",
+    duration: "Mar 2026 - Present",
+    bullets: [
+      "Developed responsive, high-performance user interfaces using React, Vite, and Tailwind CSS.",
+      "Integrated REST APIs for authentication, career recommendations, university search, and VietQR (PayOS) payments.",
+      "Implemented role-based UI (RBAC) and state management using Redux Toolkit, Saga, and SignalR.",
+      "Collaborated with backend developers to design APIs and optimized cross-device user experience."
+    ]
+  }
 ];
+
