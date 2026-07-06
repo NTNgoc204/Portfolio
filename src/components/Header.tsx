@@ -61,7 +61,7 @@ function Header() {
             View CV
           </a>
           <a
-            href="/resume.pdf"
+            href="https://drive.google.com/uc?export=download&id=1PwrIkvE6aJLTlx7qt7cw-YcoTgS2bkOY"
             download
             className="inline-flex items-center rounded-full border border-slate-700 p-2 text-slate-300 transition hover:border-slate-600 hover:bg-slate-800 hover:text-white"
             title="Download CV"
@@ -117,7 +117,7 @@ function Header() {
                   View CV
                 </a>
                 <a
-                  href="/resume.pdf"
+                  href="https://drive.google.com/uc?export=download&id=1PwrIkvE6aJLTlx7qt7cw-YcoTgS2bkOY"
                   download
                   className="rounded-lg border border-slate-700 px-3 py-2.5 text-slate-300 transition hover:bg-slate-800 hover:text-white"
                   title="Download CV"
