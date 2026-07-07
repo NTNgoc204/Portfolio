@@ -41,39 +41,41 @@ function ProjectPage() {
               onMouseLeave={() => setHoveredProjectId(null)}
             >
               <div className="grid gap-8 p-8 lg:grid-cols-2">
-                <div className="relative overflow-hidden rounded-2xl">
-                  <img
-                    src={project.image}
-                    alt={project.title}
-                    className="aspect-video w-full object-cover transition duration-700 group-hover:scale-105"
-                  />
-                  <div className="absolute inset-0 bg-linear-to-t from-slate-950 via-slate-900/20 to-transparent" />
-                  <motion.div
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: hoveredProjectId === project.id ? 1 : 0 }}
-                    className="absolute inset-0 flex items-center justify-center gap-4"
-                  >
-                    {project.demoLink && (
-                      <a
-                        href={project.demoLink}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="rounded-full border border-white/20 bg-white/10 p-3 text-white backdrop-blur-sm transition hover:bg-white/20"
-                      >
-                        <ExternalLink size={20} />
-                      </a>
-                    )}
-                    {project.githubLink && (
-                      <a
-                        href={project.githubLink}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="rounded-full border border-white/20 bg-white/10 p-3 text-white backdrop-blur-sm transition hover:bg-white/20"
-                      >
-                        <GitBranch size={20} />
-                      </a>
-                    )}
-                  </motion.div>
+                <div className="flex items-center justify-center">
+                  <div className="relative overflow-hidden rounded-2xl aspect-video w-full">
+                    <img
+                      src={project.image}
+                      alt={project.title}
+                      className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
+                    />
+                    <div className="absolute inset-0 bg-linear-to-t from-slate-950 via-slate-900/20 to-transparent" />
+                    <motion.div
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: hoveredProjectId === project.id ? 1 : 0 }}
+                      className="absolute inset-0 flex items-center justify-center gap-4"
+                    >
+                      {project.demoLink && (
+                        <a
+                          href={project.demoLink}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="rounded-full border border-white/20 bg-white/10 p-3 text-white backdrop-blur-sm transition hover:bg-white/20"
+                        >
+                          <ExternalLink size={20} />
+                        </a>
+                      )}
+                      {project.githubLink && (
+                        <a
+                          href={project.githubLink}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="rounded-full border border-white/20 bg-white/10 p-3 text-white backdrop-blur-sm transition hover:bg-white/20"
+                        >
+                          <GitBranch size={20} />
+                        </a>
+                      )}
+                    </motion.div>
+                  </div>
                 </div>
 
                 <div className="flex flex-col justify-center">
