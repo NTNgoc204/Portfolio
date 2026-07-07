@@ -41,11 +41,11 @@ function ProjectPage() {
               onMouseLeave={() => setHoveredProjectId(null)}
             >
               <div className="grid gap-8 p-8 lg:grid-cols-2">
-                <div className="relative overflow-hidden rounded-2xl">
+                <div className="relative overflow-hidden rounded-2xl aspect-video lg:aspect-auto lg:h-full">
                   <img
                     src={project.image}
                     alt={project.title}
-                    className="aspect-video w-full object-cover transition duration-700 group-hover:scale-105"
+                    className="h-full w-full object-cover transition duration-700 group-hover:scale-105 lg:absolute lg:inset-0"
                   />
                   <div className="absolute inset-0 bg-linear-to-t from-slate-950 via-slate-900/20 to-transparent" />
                   <motion.div
