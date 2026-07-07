@@ -24,9 +24,9 @@ export const projectsData: ProjectItem[] = [
   },
   {
     id: 2,
-    title: "AI Career Guidance Platform | Frontend",
+    title: "AI Career Guidance Platform | Frontend & Mobile",
     description:
-      "An AI-powered career orientation platform helping students find careers, search for universities, and perform online payments.",
+      "An AI-powered career orientation platform helping students find careers, search for universities, and perform online payments. Includes a companion mobile application built with Flutter.",
     image: logo4S,
     tags: [
       "React",
@@ -35,13 +35,14 @@ export const projectsData: ProjectItem[] = [
       "Redux Toolkit",
       "Redux-Saga",
       "SignalR",
-      "REST API",
       "VietQR",
       "PayOS",
-      "RBAC"
+      "Flutter",
+      "Mobile App"
     ],
     githubLink: "https://github.com/NTNgoc204/4S_FE",
     demoLink: "https://4s-company.vercel.app/",
+    apkLink: "https://github.com/NTNgoc204/4S_Mobile/releases/download/dev-build/CareerGuidanceAI.apk",
     featured: true,
     role: "Frontend Developer (Lead)",
     duration: "Mar 2026 - Present",
@@ -49,7 +50,8 @@ export const projectsData: ProjectItem[] = [
       "Developed responsive, high-performance user interfaces using React, Vite, and Tailwind CSS.",
       "Integrated REST APIs for authentication, career recommendations, university search, and VietQR (PayOS) payments.",
       "Implemented role-based UI (RBAC) and state management using Redux Toolkit, Saga, and SignalR.",
-      "Collaborated with backend developers to design APIs and optimized cross-device user experience."
+      "Collaborated with backend developers to design APIs and optimized cross-device user experience.",
+      "Assisted in frontend UI alignment and API integration for the companion Flutter mobile application."
     ]
   }
 ];

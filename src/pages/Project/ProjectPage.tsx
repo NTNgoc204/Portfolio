@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { ExternalLink, GitBranch, Sparkles } from "lucide-react";
+import { ExternalLink, GitBranch, Sparkles, Smartphone } from "lucide-react";
 import { useState } from "react";
 import { projectsData } from "../../data/projects";
 
@@ -130,6 +130,17 @@ function ProjectPage() {
                       >
                         <ExternalLink size={16} />
                         Live Demo
+                      </a>
+                    )}
+                    {project.apkLink && (
+                      <a
+                        href={project.apkLink}
+                        download
+                        className="inline-flex items-center gap-2 rounded-full border border-slate-700 bg-slate-900 px-5 py-2.5 text-sm font-medium text-slate-200 transition hover:border-slate-600 hover:bg-slate-800"
+                        title="Download APK"
+                      >
+                        <Smartphone size={16} />
+                        Download APK
                       </a>
                     )}
                     {project.githubLink && (
