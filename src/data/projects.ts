@@ -51,7 +51,7 @@ export const projectsData: ProjectItem[] = [
       "Integrated REST APIs for authentication, career recommendations, university search, and VietQR (PayOS) payments.",
       "Implemented role-based UI (RBAC) and state management using Redux Toolkit, Saga, and SignalR.",
       "Collaborated with backend developers to design APIs and optimized cross-device user experience.",
-      "Assisted in frontend UI alignment and API integration for the companion Flutter mobile application."
+      "Supported the mobile team by preparing web routing flow and optimizing API data schemas used in the companion Flutter mobile app."
     ]
   }
 ];
