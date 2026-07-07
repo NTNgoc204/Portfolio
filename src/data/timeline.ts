@@ -1,9 +1,9 @@
-﻿import { BriefcaseBusiness, GraduationCap, Rocket } from "lucide-react";
+import { BriefcaseBusiness, GraduationCap, Rocket } from "lucide-react";
 import type { TimelineItem } from "../types/portfolio";
 
 export const timelineData: TimelineItem[] = [
   {
-    year: "2024 - Present",
+    year: "2022 - Present",
     title: "Software Engineering Student",
     organization: "FPT University",
     description:
@@ -11,19 +11,35 @@ export const timelineData: TimelineItem[] = [
     icon: GraduationCap,
   },
   {
-    year: "2023",
-    title: "Front-end Developer Intern",
-    organization: "FPT Software",
+    year: "2026 - Present",
+    title: "Lead Frontend Developer (AI Career Guidance)",
+    organization: "EXE202 Project | FPT University",
     description:
-      "Completed OJT internship during my 6th semester, contributing to real web application features with React and TypeScript.",
+      "Developing the AI Career Guidance Platform using React, Redux Toolkit/Saga, and SignalR, while coordinating data schemas for the companion mobile app.",
+    icon: Rocket,
+  },
+  {
+    year: "Spring 2026",
+    title: "Frontend Developer (Franchise Store & Data Labeling)",
+    organization: "FPT University Projects",
+    description:
+      "Built an ERP system and an AI Data Labeling app featuring advanced Fabric.js canvas tools, role-based access control, and dynamic Excel/PDF reporting.",
     icon: BriefcaseBusiness,
   },
   {
-    year: "2022",
-    title: "Started Learning Front-end",
-    organization: "Self-learning",
+    year: "Fall 2025",
+    title: "Front-end Developer (OJT Intern)",
+    organization: "FPT Software Academy",
     description:
-      "Began my web development journey by learning HTML, CSS, JavaScript, and building hands-on personal projects.",
-    icon: Rocket,
+      "Completed OJT internship, developing a Laboratory Management System using React, Ant Design, and Redux Saga under Agile/Scrum with Jira.",
+    icon: BriefcaseBusiness,
+  },
+  {
+    year: "2024 - 2025",
+    title: "Started Web & React Development",
+    organization: "FPT University",
+    description:
+      "Initiated web development journey learning HTML, CSS, JavaScript (WED201c) and advanced to React single-page applications (FER202).",
+    icon: GraduationCap,
   },
 ];
