@@ -12,8 +12,6 @@ import {
   SiRedux,
   SiTailwindcss,
   SiTypescript,
-  SiFlutter,
-  SiDart,
 } from "react-icons/si";
 import { VscVscode } from "react-icons/vsc";
 import type { TechStackItem } from "../types/portfolio";
@@ -33,6 +31,4 @@ export const techStackData: TechStackItem[] = [
   { name: "Node.js", color: "#339933", icon: SiNodedotjs },
   { name: "MongoDB", color: "#47A248", icon: SiMongodb },
   { name: "SQL Server", color: "#CC2927", icon: DiMsqlServer },
-  { name: "Flutter", color: "#02569B", icon: SiFlutter },
-  { name: "Dart", color: "#0175C2", icon: SiDart },
 ];
