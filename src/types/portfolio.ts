@@ -40,6 +40,7 @@ export interface ProjectItem {
   duration?: string;
   bullets?: string[];
   isPrivateGithub?: boolean;
+  apkLink?: string;
 }
 
 export interface ContactInfo {
