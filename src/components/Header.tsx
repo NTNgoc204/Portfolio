@@ -1,5 +1,5 @@
 
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, useScroll, useSpring } from "framer-motion";
 import { Download, FileText, Menu, X } from "lucide-react";
 import { useState } from "react";
 import { NavLink } from "react-router-dom";
@@ -13,15 +13,12 @@ const navItems = [
 
 function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const { scrollYProgress } = useScroll();
+  const progress = useSpring(scrollYProgress, { stiffness: 200, damping: 30 });
 
   return (
-    <motion.nav
-      initial={{ y: -72, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.45, ease: "easeOut" }}
-      className="fixed left-0 right-0 top-0 z-50 border-b border-slate-800/80 bg-slate-900/80 backdrop-blur-xl"
-    >
-      <div className="mx-auto flex h-16 w-full max-w-7xl items-center px-4 sm:px-6 lg:px-8">
+    <nav className="fixed left-0 right-0 top-0 z-50 border-b border-line bg-white">
+      <div className="mx-auto flex h-16 w-full max-w-5xl items-center px-5 sm:px-8">
         <div className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-1 md:flex">
           {navItems.map((item) => (
             <NavLink
@@ -29,8 +26,8 @@ function Header() {
               to={item.path}
               end={item.path === "/"}
               className={({ isActive }) =>
-                `group relative rounded-full px-5 py-2 text-sm font-medium transition-colors ${
-                  isActive ? "text-white" : "text-slate-300 hover:text-white"
+                `group relative isolate rounded-lg px-3 py-2.5 text-sm lg:px-4 font-medium transition-colors ${
+                  isActive ? "text-accent" : "text-muted hover:text-ink"
                 }`
               }
             >
@@ -40,7 +37,7 @@ function Header() {
                   {isActive ? (
                     <motion.span
                       layoutId="nav-indicator"
-                      className="absolute inset-0 -z-10 rounded-full border border-slate-700 bg-slate-800"
+                      className="absolute inset-0 -z-10 rounded-lg bg-tint"
                       transition={{ type: "spring", stiffness: 420, damping: 32 }}
                     />
                   ) : null}
@@ -55,7 +52,7 @@ function Header() {
             href="https://drive.google.com/file/d/1PwrIkvE6aJLTlx7qt7cw-YcoTgS2bkOY/view?usp=sharing"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-full bg-linear-to-r from-blue-600 to-purple-600 px-4 py-2 text-sm font-medium text-white transition hover:from-blue-500 hover:to-purple-500"
+            className="btn btn-secondary"
           >
             <FileText size={16} />
             View CV
@@ -63,8 +60,9 @@ function Header() {
           <a
             href="https://drive.google.com/uc?export=download&id=1PwrIkvE6aJLTlx7qt7cw-YcoTgS2bkOY"
             download
-            className="inline-flex items-center rounded-full border border-slate-700 p-2 text-slate-300 transition hover:border-slate-600 hover:bg-slate-800 hover:text-white"
+            className="btn btn-secondary px-3"
             title="Download CV"
+            aria-label="Download CV"
           >
             <Download size={16} />
           </a>
@@ -73,8 +71,9 @@ function Header() {
         <button
           type="button"
           onClick={() => setIsMenuOpen((current) => !current)}
-          className="ml-auto rounded-lg p-2 text-slate-300 transition hover:bg-slate-800 hover:text-white md:hidden"
+          className="ml-auto flex h-11 w-11 items-center justify-center rounded-lg text-ink hover:bg-paper md:hidden"
           aria-label="Toggle menu"
+          aria-expanded={isMenuOpen}
         >
           {isMenuOpen ? <X size={22} /> : <Menu size={22} />}
         </button>
@@ -86,7 +85,7 @@ function Header() {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
-            className="overflow-hidden border-t border-slate-800 bg-slate-900 md:hidden"
+            className="overflow-hidden border-t border-line bg-white md:hidden"
           >
             <div className="space-y-2 px-4 py-4">
               {navItems.map((item) => (
@@ -96,10 +95,10 @@ function Header() {
                   end={item.path === "/"}
                   onClick={() => setIsMenuOpen(false)}
                   className={({ isActive }) =>
-                    `block rounded-lg px-4 py-2.5 text-sm font-medium transition ${
+                    `block rounded-lg px-4 py-3 font-medium transition-colors ${
                       isActive
-                        ? "bg-linear-to-r from-blue-600 to-purple-600 text-white"
-                        : "text-slate-300 hover:bg-slate-800 hover:text-white"
+                        ? "bg-tint text-accent"
+                        : "text-muted hover:bg-paper hover:text-ink"
                     }`
                   }
                 >
@@ -112,15 +111,16 @@ function Header() {
                   href="https://drive.google.com/file/d/1PwrIkvE6aJLTlx7qt7cw-YcoTgS2bkOY/view?usp=sharing"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex-1 rounded-lg bg-linear-to-r from-blue-600 to-purple-600 px-4 py-2.5 text-center text-sm font-medium text-white"
+                  className="btn btn-primary flex-1"
                 >
                   View CV
                 </a>
                 <a
                   href="https://drive.google.com/uc?export=download&id=1PwrIkvE6aJLTlx7qt7cw-YcoTgS2bkOY"
                   download
-                  className="rounded-lg border border-slate-700 px-3 py-2.5 text-slate-300 transition hover:bg-slate-800 hover:text-white"
+                  className="btn btn-secondary px-3"
                   title="Download CV"
+            aria-label="Download CV"
                 >
                   <Download size={18} />
                 </a>
@@ -129,7 +129,14 @@ function Header() {
           </motion.div>
         ) : null}
       </AnimatePresence>
-    </motion.nav>
+
+      {/* Reading progress */}
+      <motion.div
+        style={{ scaleX: progress }}
+        className="absolute inset-x-0 -bottom-px h-0.5 origin-left bg-accent"
+        aria-hidden="true"
+      />
+    </nav>
   );
 }
 

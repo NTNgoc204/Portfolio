@@ -16,7 +16,12 @@ export interface SkillItem {
 export interface TechStackItem {
   name: string;
   color: string;
-  icon: IconType;
+  icon: IconType | LucideIcon;
+}
+
+export interface TechStackGroup {
+  title: string;
+  items: TechStackItem[];
 }
 
 export interface TimelineItem {
@@ -27,13 +32,20 @@ export interface TimelineItem {
   icon: LucideIcon;
 }
 
+export interface ProjectLogo {
+  src: string;
+  alt: string;
+}
+
 export interface ProjectItem {
   id: number;
   title: string;
   description: string;
-  image: string;
+  icon: LucideIcon;
+  logo: ProjectLogo;
   tags: string[];
   demoLink?: string;
+  demoNote?: string;
   githubLink?: string;
   featured: boolean;
   role?: string;
@@ -43,23 +55,33 @@ export interface ProjectItem {
   apkLink?: string;
 }
 
+export interface AwardItem {
+  title: string;
+  organization: string;
+  term: string;
+}
+
 export interface ContactInfo {
   email: string;
   phone: string;
   location: string;
 }
 
+export interface ProfileFact {
+  value: string;
+  note?: string;
+}
+
 export interface ProfileData {
   fullName: string;
   headline: string;
-  tagline: string;
   heroDescription: string;
   quickIntro: string[];
   aboutStory: string[];
-  role: string;
-  availability: string;
-  education: string;
-  internship: string;
+  availability: ProfileFact;
+  education: ProfileFact;
+  internship: ProfileFact;
+  awards: AwardItem[];
   interests: string[];
   contact: ContactInfo;
   socialLinks: SocialLink[];

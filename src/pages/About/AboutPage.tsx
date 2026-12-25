@@ -1,165 +1,92 @@
-import { motion } from "framer-motion";
-import {
-  BadgeCheck,
-  BriefcaseBusiness,
-  GraduationCap,
-  type LucideIcon,
-  MapPin,
-  Sparkles,
-} from "lucide-react";
+import { motion, useScroll, useSpring } from "framer-motion";
+import { Award } from "lucide-react";
+import { useRef } from "react";
 import { profileData } from "../../data/profile";
 import { timelineData } from "../../data/timeline";
+import { fadeUp, inView, popIn, stagger } from "../../utils/motion";
 
-type QuickInfoItem = {
-  label: string;
-  value: string;
-  icon: LucideIcon;
-  gradient: string;
-  valueClassName?: string;
-};
-
-const quickInfo: QuickInfoItem[] = [
-  { label: "Role", value: profileData.role, icon: BriefcaseBusiness, gradient: "from-blue-500 to-purple-500" },
-  { label: "Location", value: profileData.contact.location, icon: MapPin, gradient: "from-purple-500 to-pink-500" },
-  { label: "Education", value: profileData.education, icon: GraduationCap, gradient: "from-orange-500 to-red-500" },
-  { label: "Experience", value: profileData.internship, icon: Sparkles, gradient: "from-cyan-500 to-blue-500" },
-  {
-    label: "Status",
-    value: profileData.availability,
-    icon: BadgeCheck,
-    gradient: "from-green-500 to-teal-500",
-    valueClassName: "text-green-400",
-  },
-] as const;
+const sectionClass = "border-t border-line py-14";
 
 function AboutPage() {
+  // The timeline line draws itself as the reader scrolls past it.
+  const timelineRef = useRef<HTMLOListElement>(null);
+  const { scrollYProgress } = useScroll({ target: timelineRef, offset: ["start 0.75", "end 0.75"] });
+  const lineProgress = useSpring(scrollYProgress, { stiffness: 140, damping: 28 });
+
   return (
-    <div className="bg-slate-950 py-20">
-      <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-20"
-        >
-          <h1 className="text-5xl sm:text-6xl font-bold mb-6">
-            <span className="bg-gradient-to-r from-blue-400 via-purple-400 to-pink-400 bg-clip-text text-transparent">
-              About Me
-            </span>
-          </h1>
-          <p className="text-xl text-slate-400 max-w-3xl mx-auto leading-relaxed">
-            Just a developer who loves building cool stuff on the web
-          </p>
-        </motion.div>
-
-        <div className="grid lg:grid-cols-2 gap-12 mb-32">
-          <motion.div
-            initial={{ opacity: 0, x: -30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="space-y-6"
-          >
-            <div className="relative">
-              <div className="absolute -left-4 top-0 w-1 h-full bg-gradient-to-b from-blue-500 to-purple-500 rounded-full" />
-              <div className="pl-8">
-                <h2 className="text-3xl font-bold text-white mb-6">My Story</h2>
-                <div className="space-y-4 text-slate-300 leading-relaxed">
-                  {profileData.aboutStory.map((paragraph) => (
-                    <p key={paragraph}>{paragraph}</p>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, x: 30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="space-y-6"
-          >
-            <div className="bg-slate-900 border border-slate-800 rounded-2xl p-8">
-              <h3 className="text-2xl font-bold text-white mb-6">Quick Info</h3>
-              <div className="space-y-4">
-                {quickInfo.map((item) => (
-                  <div key={item.label} className="flex items-center gap-4 text-slate-300">
-                    <div
-                      className={`w-10 h-10 bg-gradient-to-r ${item.gradient} rounded-lg flex items-center justify-center`}
-                    >
-                      <item.icon size={20} className="text-white" />
-                    </div>
-                    <div>
-                      <p className="text-sm text-slate-400">{item.label}</p>
-                      <p className={`font-medium ${item.valueClassName ?? ""}`}>{item.value}</p>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            <div className="bg-slate-900 border border-slate-800 rounded-2xl p-8">
-              <h3 className="text-2xl font-bold text-white mb-6">Interests</h3>
-              <div className="flex flex-wrap gap-3">
-                {profileData.interests.map((interest) => (
-                  <span
-                    key={interest}
-                    className="px-4 py-2 bg-gradient-to-r from-blue-500/10 to-purple-500/10 border border-blue-500/20 text-blue-300 rounded-full text-sm"
-                  >
-                    {interest}
-                  </span>
-                ))}
-              </div>
-            </div>
-          </motion.div>
+    <div className="mx-auto w-full max-w-5xl px-5 sm:px-8">
+      <motion.section variants={stagger} initial="hidden" animate="show" className="py-16 lg:py-20">
+        <motion.h1 variants={fadeUp} className="page-title">
+          About me
+        </motion.h1>
+        <div className="mt-8 max-w-3xl space-y-5 text-lg leading-relaxed text-muted">
+          {profileData.aboutStory.map((paragraph) => (
+            <motion.p key={paragraph} variants={fadeUp}>{paragraph}</motion.p>
+          ))}
         </div>
+      </motion.section>
 
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-        >
-          <h2 className="text-4xl font-bold text-white text-center mb-12">Journey Timeline</h2>
-          <div className="relative">
-            <div className="absolute left-8 top-0 bottom-0 w-0.5 bg-gradient-to-b from-blue-500 via-purple-500 to-pink-500 hidden md:block" />
+      <section className={sectionClass}>
+        <h2 className="section-title">Timeline</h2>
+        <ol ref={timelineRef} className="relative mt-8">
+          <span className="absolute bottom-1 left-5 top-0 lg:left-49 w-px bg-line" aria-hidden="true" />
+          <motion.span
+            style={{ scaleY: lineProgress }}
+            className="absolute bottom-1 left-[1.1875rem] top-0 lg:left-[12.1875rem] w-0.5 origin-top bg-accent"
+            aria-hidden="true"
+          />
+          {/* The last item's background hides the line below its icon. */}
+          {timelineData.map((item) => (
+            <motion.li key={item.title} {...inView} className="relative pb-10 pl-16 last:bg-paper last:pb-0 lg:pl-60">
+              <motion.span variants={popIn} className="absolute left-0 top-0 flex h-10 w-10 lg:left-44 items-center justify-center rounded-full bg-tint text-accent">
+                <item.icon size={18} aria-hidden="true" />
+              </motion.span>
+              <motion.p variants={fadeUp} className="text-sm text-muted lg:absolute lg:left-0 lg:top-2.5">
+                {item.year}
+              </motion.p>
+              <motion.div variants={fadeUp} className="max-w-2xl lg:pt-1.5">
+                <h3 className="mt-1 text-lg font-semibold lg:mt-0">{item.title}</h3>
+                <p className="mt-0.5">{item.organization}</p>
+                <p className="mt-2 leading-relaxed text-muted">{item.description}</p>
+              </motion.div>
+            </motion.li>
+          ))}
+        </ol>
+      </section>
 
-            <div className="space-y-12">
-              {timelineData.map((item, index) => {
-                const Icon = item.icon;
-                return (
-                  <motion.div
-                    key={`${item.year}-${item.title}`}
-                    initial={{ opacity: 0, x: -30 }}
-                    whileInView={{ opacity: 1, x: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.5, delay: index * 0.2 }}
-                    className="relative pl-20"
-                  >
-                    <div className="absolute left-0 w-16 h-16 bg-slate-900 border-4 border-slate-950 rounded-2xl flex items-center justify-center">
-                      <div className="w-full h-full bg-gradient-to-br from-blue-600 to-purple-600 rounded-xl flex items-center justify-center">
-                        <Icon size={24} className="text-white" />
-                      </div>
-                    </div>
+      <motion.section {...inView} className={sectionClass}>
+        <motion.h2 variants={fadeUp} className="section-title">
+          Awards
+        </motion.h2>
+        <ul className="mt-6 grid gap-x-8 gap-y-5 sm:grid-cols-2">
+          {profileData.awards.map((award) => (
+            <motion.li key={award.term} variants={fadeUp} className="flex items-center gap-4">
+              <motion.span variants={popIn} className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-tint text-accent">
+                <Award size={18} aria-hidden="true" />
+              </motion.span>
+              <div>
+                <p className="font-semibold">{award.title}</p>
+                <p className="text-sm text-muted">
+                  {award.organization}, {award.term}
+                </p>
+              </div>
+            </motion.li>
+          ))}
+        </ul>
+      </motion.section>
 
-                    <div className="bg-slate-900 border border-slate-800 rounded-2xl p-6 hover:border-slate-700 transition-colors">
-                      <div className="flex items-center gap-3 mb-2">
-                        <span className="px-3 py-1 bg-gradient-to-r from-blue-500/20 to-purple-500/20 border border-blue-500/30 text-blue-300 rounded-full text-sm font-medium">
-                          {item.year}
-                        </span>
-                      </div>
-                      <h3 className="text-xl font-bold text-white mb-1">{item.title}</h3>
-                      <p className="text-purple-400 font-medium mb-3">{item.organization}</p>
-                      <p className="text-slate-400 leading-relaxed">{item.description}</p>
-                    </div>
-                  </motion.div>
-                );
-              })}
-            </div>
-          </div>
-        </motion.div>
-      </div>
+      <motion.section {...inView} className={sectionClass}>
+        <motion.h2 variants={fadeUp} className="section-title">
+          Interests
+        </motion.h2>
+        <ul className="mt-6 flex flex-wrap gap-2">
+          {profileData.interests.map((interest) => (
+            <motion.li key={interest} variants={popIn} className="rounded-md bg-tint px-2.5 py-1 text-sm">
+              {interest}
+            </motion.li>
+          ))}
+        </ul>
+      </motion.section>
     </div>
   );
 }

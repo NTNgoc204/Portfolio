@@ -1,33 +1,50 @@
+import { Compass, MapPinned, SquareDashedMousePointer, Store } from "lucide-react";
+import careerGuidanceLogo from "../assets/4s-logo.webp";
+import franchiseStoreLogo from "../assets/franchise-store-logo.webp";
+import luxmapLogo from "../assets/luxmap-logo.webp";
+import snapLabelLogo from "../assets/snaplabel-logo.webp";
 import type { ProjectItem } from "../types/portfolio";
-import logo4S from "../assets/4s_logo.png";
 
 export const projectsData: ProjectItem[] = [
   {
     id: 1,
-    title: "Franchise Store | Frontend",
+    title: "LuxMap | GIS & IoT Street Lighting Platform",
     description:
-      "A franchise retail store system focusing on frontend architecture design and dynamic business data flows.",
-    image:
-      "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=1400&auto=format&fit=crop",
-    tags: ["React", "HTML", "CSS", "GitHub", "API Integration", "Responsive Design"],
-    githubLink: "https://github.com/NTNgoc204/FranchiseStore-FE",
+      "A web GIS platform that helps rural communes manage street lighting assets, detect faults and control lamps remotely. Capstone project, FPT University.",
+    icon: MapPinned,
+    logo: { src: luxmapLogo, alt: "LuxMap logo" },
+    tags: [
+      "React",
+      "TypeScript",
+      "Redux Toolkit",
+      "Redux-Saga",
+      "MapLibre GL",
+      "MapTiler",
+      "Tailwind CSS",
+      "Recharts",
+      "Vitest",
+      "GitHub Actions",
+    ],
+    demoLink: "https://luxmap.com.vn",
+    demoNote: "Login required",
     featured: true,
-    role: "Frontend Developer (Lead)",
-    duration: "Jan 2026 - Mar 2026",
+    role: "Front-end Developer (team of 5)",
+    duration: "Aug 2026 - Dec 2026",
     bullets: [
-      "Designed and structured the frontend architecture for the project",
-      "Developed user interfaces using React, HTML, and CSS",
-      "Implemented responsive design for multiple screen sizes",
-      "Collaborated with backend APIs for dynamic data handling",
-      "Managed and maintained the frontend repository on GitHub"
-    ]
+      "Set up the front-end codebase from scratch (React, TypeScript, Vite) and its project structure.",
+      "Built Excel asset import with a before/after map preview and row-by-row selection.",
+      "Developed interactive GIS maps with MapLibre GL and MapTiler: commune boundaries, route editing, lamp status.",
+      "Built the web UI for ON/OFF/AUTO lamp control and electrical history charts, using APIs from the back-end and IoT teams.",
+      "Wrote Vitest tests and set up a GitHub Actions CI workflow (type check, lint, test, build).",
+    ],
   },
   {
     id: 2,
-    title: "AI Career Guidance Platform | Frontend & Mobile",
+    title: "AI Career Guidance Platform | Web & Mobile App",
     description:
       "An AI-powered career orientation platform helping students find careers, search for universities, and perform online payments. Includes a companion mobile application built with Flutter.",
-    image: logo4S,
+    icon: Compass,
+    logo: { src: careerGuidanceLogo, alt: "4S logo" },
     tags: [
       "React",
       "Vite",
@@ -38,21 +55,54 @@ export const projectsData: ProjectItem[] = [
       "VietQR",
       "PayOS",
       "Flutter",
-      "Mobile App"
     ],
     githubLink: "https://github.com/NTNgoc204/4S_FE",
     demoLink: "https://4s-company.vercel.app/",
     apkLink: "https://github.com/NTNgoc204/4S_Mobile/releases/download/dev-build/CareerGuidanceAI.apk",
     featured: true,
-    role: "Frontend Developer (Lead)",
-    duration: "Mar 2026 - Present",
+    role: "Front-end Developer",
+    duration: "Mar 2026 - Aug 2026",
     bullets: [
-      "Developed responsive, high-performance user interfaces using React, Vite, and Tailwind CSS.",
+      "Developed responsive user interfaces using React, Vite, and Tailwind CSS.",
       "Integrated REST APIs for authentication, career recommendations, university search, and VietQR (PayOS) payments.",
       "Implemented role-based UI (RBAC) and state management using Redux Toolkit, Saga, and SignalR.",
-      "Collaborated with backend developers to design APIs and optimized cross-device user experience.",
-      "Supported the mobile team by preparing web routing flow and optimizing API data schemas used in the companion Flutter mobile app."
-    ]
-  }
+      "Supported the mobile team by preparing web routing flow and API data schemas used in the companion Flutter app.",
+    ],
+  },
+  {
+    id: 3,
+    title: "Data Labeling Support System",
+    description:
+      "A web app for labeling image datasets, covering project setup, labeling tasks and reviewer workflows.",
+    icon: SquareDashedMousePointer,
+    logo: { src: snapLabelLogo, alt: "SnapLabel logo" },
+    tags: ["React", "Vite", "Tailwind CSS", "Fabric.js", "Redux Toolkit", "Redux-Saga"],
+    githubLink: "https://github.com/thanhnh2004/Data-Labeling-Support-System",
+    featured: true,
+    role: "Front-end Developer",
+    duration: "Jan 2026 - Apr 2026",
+    bullets: [
+      "Built canvas tools for image labeling (Bounding Box and Polygon) with Fabric.js.",
+      "Developed responsive user interfaces using React, Vite, and Tailwind CSS.",
+      "Integrated REST APIs for user authentication, project setup, labeling tasks, and reviewer workflows.",
+      "Implemented role-based UI (RBAC) and state management using Redux Toolkit, Redux-Saga, and localStorage.",
+    ],
+  },
+  {
+    id: 4,
+    title: "Franchise Store",
+    description: "A franchise retail store system with dashboards, forms and report export.",
+    icon: Store,
+    logo: { src: franchiseStoreLogo, alt: "Chicken House Franchise Store logo" },
+    tags: ["React", "Recharts", "Formik", "Yup", "jsPDF", "xlsx"],
+    githubLink: "https://github.com/NTNgoc204/FranchiseStore-FE",
+    featured: true,
+    role: "Front-end Developer",
+    duration: "Jan 2026 - Mar 2026",
+    bullets: [
+      "Set up the front-end codebase and project structure using React.",
+      "Built dashboards with Recharts and forms with Formik and Yup.",
+      "Added PDF and Excel report export using jsPDF and xlsx.",
+    ],
+  },
 ];
-
