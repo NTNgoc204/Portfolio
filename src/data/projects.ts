@@ -25,6 +25,7 @@ export const projectsData: ProjectItem[] = [
       "Vitest",
       "GitHub Actions",
     ],
+    githubLink: "https://github.com/LuxMapLabs/luxmap-web",
     demoLink: "https://luxmap.com.vn",
     demoNote: "Login required",
     featured: true,
