@@ -1,45 +1,59 @@
-import { BriefcaseBusiness, GraduationCap, Rocket } from "lucide-react";
+import { BookOpen, BriefcaseBusiness, Code, Compass, GraduationCap, MapPinned, SquareDashedMousePointer } from "lucide-react";
 import type { TimelineItem } from "../types/portfolio";
 
 export const timelineData: TimelineItem[] = [
   {
-    year: "2022 - Present",
-    title: "Software Engineering Student",
-    organization: "FPT University",
-    description:
-      "Currently studying Software Engineering with focus on front-end development and modern web application practices.",
-    icon: GraduationCap,
+    year: "2022 - 2027",
+    title: "Software Engineering",
+    organization: "FPT University HCM",
+    description: "Passed the capstone defense in December 2026.",
+    icon: BookOpen,
   },
   {
     year: "2024 - 2025",
     title: "Started Web & React Development",
     organization: "FPT University",
     description:
-      "Initiated web development journey learning HTML, CSS, JavaScript (WED201c) and advanced to React single-page applications (FER202).",
-    icon: GraduationCap,
+      "Learned HTML, CSS and JavaScript (WED201c), then moved on to React single-page applications (FER202).",
+    icon: Code,
   },
   {
-    year: "Fall 2025",
+    year: "Sep 2025 - Dec 2025",
     title: "Front-end Developer (OJT Intern)",
-    organization: "FPT Software Academy",
+    organization: "FPT Software Ho Chi Minh",
     description:
-      "Completed OJT internship, developing a Laboratory Management System using React, Ant Design, and Redux Saga under Agile/Scrum with Jira.",
+      "Developed a Laboratory Management System using React, Ant Design, and Redux-Saga, working under Agile/Scrum with Git, GitLab and Jira.",
     icon: BriefcaseBusiness,
   },
   {
-    year: "Spring 2026",
-    title: "Frontend Developer (Franchise Store & Data Labeling)",
+    year: "Jan 2026 - Apr 2026",
+    title: "Front-end Developer (Franchise Store & Data Labeling)",
     organization: "FPT University Projects",
     description:
-      "Built an ERP system and an AI Data Labeling app featuring advanced Fabric.js canvas tools, role-based access control, and dynamic Excel/PDF reporting.",
-    icon: BriefcaseBusiness,
+      "Built dashboards and PDF/Excel reports for a franchise store system, and Fabric.js canvas tools for an image labeling app.",
+    icon: SquareDashedMousePointer,
   },
   {
-    year: "2026 - Present",
-    title: "Lead Frontend Developer (AI Career Guidance)",
-    organization: "EXE202 Project | FPT University",
+    year: "Mar 2026 - Aug 2026",
+    title: "Front-end Developer (AI Career Guidance)",
+    organization: "EXE202 Project, FPT University",
     description:
-      "Developing the AI Career Guidance Platform using React, Redux Toolkit/Saga, and SignalR, while coordinating data schemas for the companion mobile app.",
-    icon: Rocket,
+      "Built the web app using React, Redux Toolkit/Saga, and SignalR, and supported the team behind the companion mobile app.",
+    icon: Compass,
+  },
+  {
+    year: "Aug 2026 - Dec 2026",
+    title: "Front-end Developer (LuxMap)",
+    organization: "Capstone Project, FPT University",
+    description:
+      "Set up the front end of a GIS and IoT street lighting platform and built its maps, asset import and lamp control screens.",
+    icon: MapPinned,
+  },
+  {
+    year: "Jan 2027",
+    title: "Graduation",
+    organization: "FPT University HCM",
+    description: "Software Engineering program.",
+    icon: GraduationCap,
   },
 ];

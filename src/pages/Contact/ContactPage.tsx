@@ -1,98 +1,69 @@
-﻿import { motion } from "framer-motion";
-import { FiMapPin, FiPhone } from "react-icons/fi";
-import { MdOutlineEmail } from "react-icons/md";
+import { motion } from "framer-motion";
+import { FiMail, FiMapPin, FiPhone } from "react-icons/fi";
+import EmailLink from "../../components/EmailLink";
 import { profileData } from "../../data/profile";
+import { fadeUp, stagger } from "../../utils/motion";
+
+const { email, phone, location } = profileData.contact;
+
+const details = [
+  { label: "Email", value: email, icon: FiMail },
+  { label: "Phone", value: phone, icon: FiPhone },
+  { label: "Location", value: location, icon: FiMapPin },
+];
 
 function ContactPage() {
   return (
-    <div className="bg-slate-950 py-20">
-      <div className="mx-auto w-full max-w-5xl px-4 sm:px-6 lg:px-8">
-        <motion.div
-          initial={{ opacity: 0, y: 22 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.45 }}
-          className="mb-16 text-center"
-        >
-          <h1 className="mb-5 text-5xl font-bold sm:text-6xl">
-            <span className="bg-linear-to-r from-blue-400 via-purple-400 to-pink-400 bg-clip-text text-transparent">
-              Contact
+    <motion.div
+      variants={stagger}
+      initial="hidden"
+      animate="show"
+      className="mx-auto w-full max-w-5xl px-5 py-16 sm:px-8 lg:py-20">
+      <motion.h1 variants={fadeUp} className="page-title">
+        Contact
+      </motion.h1>
+      <motion.p variants={fadeUp} className="mt-4 max-w-2xl text-lg leading-relaxed text-muted">
+        If you are hiring a front-end developer, I would be glad to hear from you.
+      </motion.p>
+
+      <motion.dl variants={fadeUp} className="mt-10 divide-y divide-line rounded-2xl border border-line bg-white px-4 sm:px-8">
+        {details.map((item) => (
+          <div key={item.label} className="group flex items-center gap-3 py-5 sm:gap-5">
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-tint text-accent transition duration-300 group-hover:-rotate-6 group-hover:scale-110">
+              <item.icon size={20} aria-hidden="true" />
             </span>
-          </h1>
-          <p className="mx-auto max-w-3xl text-lg text-slate-400">
-            Want to collaborate or just chat about code? Drop me a message.
-          </p>
-        </motion.div>
-
-        <div className="space-y-8">
-          <motion.section
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.4 }}
-            className="rounded-2xl border border-slate-800 bg-slate-900 p-8"
-          >
-            <h2 className="mb-6 text-2xl font-bold text-white">Find Me Here</h2>
-
-            <div className="space-y-5">
-              <div className="flex items-start gap-4">
-                <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-linear-to-r from-blue-600 to-purple-600">
-                  <MdOutlineEmail size={22} className="text-white" />
-                </div>
-                <div>
-                  <p className="mb-1 text-sm text-slate-400">Email</p>
-                  <p className="font-medium text-white">{profileData.contact.email}</p>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-4">
-                <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-linear-to-r from-purple-600 to-pink-600">
-                  <FiPhone size={20} className="text-white" />
-                </div>
-                <div>
-                  <p className="mb-1 text-sm text-slate-400">Phone</p>
-                  <p className="font-medium text-white">{profileData.contact.phone}</p>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-4">
-                <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-linear-to-r from-orange-600 to-red-600">
-                  <FiMapPin size={20} className="text-white" />
-                </div>
-                <div>
-                  <p className="mb-1 text-sm text-slate-400">Location</p>
-                  <p className="font-medium text-white">{profileData.contact.location}</p>
-                </div>
-              </div>
+            <div className="min-w-0">
+              <dt className="text-sm text-muted">{item.label}</dt>
+              <dd className="wrap-anywhere text-[0.9375rem] font-medium sm:text-lg">
+                {item.value === email ? (
+                  <EmailLink email={email} className="block py-1 transition-colors hover:text-accent" />
+                ) : (
+                  <span className="block py-1">{item.value}</span>
+                )}
+              </dd>
             </div>
-          </motion.section>
+          </div>
+        ))}
+      </motion.dl>
 
-          <motion.section
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.4, delay: 0.08 }}
-            className="rounded-2xl border border-slate-800 bg-slate-900 p-8"
+      <motion.h2 variants={fadeUp} className="section-title mt-12">
+        Find me online
+      </motion.h2>
+      <motion.div variants={fadeUp} className="mt-4 flex flex-wrap gap-3">
+        {profileData.socialLinks.map((social) => (
+          <a
+            key={social.label}
+            href={social.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn btn-secondary"
           >
-            <h2 className="mb-6 text-2xl font-bold text-white">Let&apos;s Connect</h2>
-            <div className="flex flex-wrap gap-4">
-              {profileData.socialLinks.map((social) => (
-                <a
-                  key={social.label}
-                  href={social.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex h-14 w-14 items-center justify-center rounded-xl border border-slate-700 bg-slate-800 text-slate-300 transition hover:border-slate-600 hover:bg-slate-700 hover:text-white"
-                  aria-label={social.label}
-                  title={social.label}
-                >
-                  <social.icon size={22} />
-                </a>
-              ))}
-            </div>
-          </motion.section>
-        </div>
-      </div>
-    </div>
+            <social.icon size={18} aria-hidden="true" />
+            {social.label}
+          </a>
+        ))}
+      </motion.div>
+    </motion.div>
   );
 }
 

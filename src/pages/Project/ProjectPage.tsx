@@ -1,174 +1,98 @@
 import { motion } from "framer-motion";
-import { ExternalLink, GitBranch, Sparkles, Smartphone } from "lucide-react";
-import { useState } from "react";
+import { ExternalLink, GitBranch, Smartphone } from "lucide-react";
+import ProjectLogoPanel from "../../components/ProjectLogoPanel";
 import { projectsData } from "../../data/projects";
-
+import { fadeUp, inView, popIn, stagger } from "../../utils/motion";
 
 const featuredProjects = projectsData.filter((project) => project.featured);
 
 function ProjectPage() {
-  const [hoveredProjectId, setHoveredProjectId] = useState<number | null>(null);
-
   return (
-    <div className="bg-slate-950 py-20">
-      <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
-        <motion.div
-          initial={{ opacity: 0, y: 22 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.45 }}
-          className="mb-16 text-center"
-        >
-          <h1 className="mb-5 text-5xl font-bold sm:text-6xl">
-            <span className="bg-linear-to-r from-blue-400 via-purple-400 to-pink-400 bg-clip-text text-transparent">
-              My Projects
-            </span>
-          </h1>
-          <p className="mx-auto max-w-3xl text-lg text-slate-400">
-            A showcase of the production-ready projects I have designed and developed.
-          </p>
-        </motion.div>
+    <div className="mx-auto w-full max-w-5xl px-5 py-16 sm:px-8 lg:py-20">
+      <motion.div variants={stagger} initial="hidden" animate="show">
+        <motion.h1 variants={fadeUp} className="page-title">
+          Projects
+        </motion.h1>
+        <motion.p variants={fadeUp} className="mt-4 max-w-2xl text-lg leading-relaxed text-muted">
+          University projects where I worked on the front end, most recent first.
+        </motion.p>
+      </motion.div>
 
-        <div className="mb-20 space-y-10">
-          {featuredProjects.map((project, index) => (
+      <div className="mt-6">
+        {featuredProjects.map((project) => {
+          const [name, subtitle] = project.title.split(" | ");
+
+          return (
             <motion.article
+              {...inView}
               key={project.id}
-              initial={{ opacity: 0, y: 22 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.45, delay: index * 0.1 }}
-              className="group overflow-hidden rounded-3xl border border-slate-800 bg-slate-900"
-              onMouseEnter={() => setHoveredProjectId(project.id)}
-              onMouseLeave={() => setHoveredProjectId(null)}
+              id={`project-${project.id}`}
+              className="grid scroll-mt-16 gap-6 border-b border-line py-12 last:border-b-0 lg:grid-cols-[1.1fr_1.3fr] lg:gap-12"
             >
-              <div className="grid gap-8 p-8 lg:grid-cols-2">
-                <div className="flex items-center justify-center">
-                  <div className="relative overflow-hidden rounded-2xl aspect-video w-full">
-                    <img
-                      src={project.image}
-                      alt={project.title}
-                      className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
-                    />
-                    <div className="absolute inset-0 bg-linear-to-t from-slate-950 via-slate-900/20 to-transparent" />
-                    <motion.div
-                      initial={{ opacity: 0 }}
-                      animate={{ opacity: hoveredProjectId === project.id ? 1 : 0 }}
-                      className="absolute inset-0 flex items-center justify-center gap-4"
+              <motion.div variants={fadeUp} className="group">
+                <ProjectLogoPanel logo={project.logo} />
+                <h2 className="section-title mt-5 flex items-center gap-3">
+                  <project.icon size={24} className="shrink-0 text-accent" aria-hidden="true" />
+                  {name}
+                </h2>
+                {subtitle ? <p className="mt-1">{subtitle}</p> : null}
+                <p className="mt-3 text-sm text-muted">{project.role}</p>
+                <p className="mt-1 text-sm text-muted">{project.duration}</p>
+              </motion.div>
+
+              <motion.div variants={fadeUp}>
+                <p className="leading-relaxed">{project.description}</p>
+                <ul className="mt-4 list-disc space-y-2 pl-5 leading-relaxed text-muted marker:text-accent">
+                  {project.bullets?.map((bullet) => (
+                    <li key={bullet}>{bullet}</li>
+                  ))}
+                </ul>
+                <motion.ul variants={stagger} className="mt-6 flex flex-wrap gap-2" aria-label="Technologies">
+                  {project.tags.map((tag) => (
+                    <motion.li key={tag} variants={popIn} className="rounded-md bg-tint px-2.5 py-1 text-sm">
+                      {tag}
+                    </motion.li>
+                  ))}
+                </motion.ul>
+
+                <div className="mt-7 flex flex-wrap items-center gap-3">
+                  {project.demoLink ? (
+                    <a
+                      href={project.demoLink}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn btn-primary"
                     >
-                      {project.demoLink && (
-                        <a
-                          href={project.demoLink}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="rounded-full border border-white/20 bg-white/10 p-3 text-white backdrop-blur-sm transition hover:bg-white/20"
-                        >
-                          <ExternalLink size={20} />
-                        </a>
-                      )}
-                      {project.githubLink && (
-                        <a
-                          href={project.githubLink}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="rounded-full border border-white/20 bg-white/10 p-3 text-white backdrop-blur-sm transition hover:bg-white/20"
-                        >
-                          <GitBranch size={20} />
-                        </a>
-                      )}
-                    </motion.div>
-                  </div>
+                      <ExternalLink size={16} aria-hidden="true" />
+                      Live demo
+                    </a>
+                  ) : null}
+                  {project.demoNote ? <span className="text-sm text-muted">{project.demoNote}</span> : null}
+                  {project.githubLink ? (
+                    <a
+                      href={project.githubLink}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn btn-secondary"
+                    >
+                      <GitBranch size={16} aria-hidden="true" />
+                      View code
+                    </a>
+                  ) : null}
+                  {project.isPrivateGithub ? (
+                    <span className="text-sm text-muted">Private repository</span>
+                  ) : null}
+                  {project.apkLink ? (
+                    <a href={project.apkLink} download className="btn btn-secondary">
+                      <Smartphone size={16} aria-hidden="true" />
+                      Download APK
+                    </a>
+                  ) : null}
                 </div>
-
-                <div className="flex flex-col justify-center">
-                  <div className="mb-4 flex flex-wrap gap-2 items-center">
-                    <div className="inline-flex w-fit items-center gap-2 rounded-full border border-blue-500/20 bg-blue-500/10 px-3 py-1 text-sm text-blue-300">
-                      <Sparkles size={15} />
-                      Featured Project
-                    </div>
-                    {project.duration && (
-                      <span className="text-xs text-slate-400 bg-slate-950 border border-slate-800 px-3 py-1 rounded-full">
-                        {project.duration}
-                      </span>
-                    )}
-                  </div>
-
-                  <h2 className="mb-2 text-3xl font-bold text-white">{project.title}</h2>
-                  {project.role && (
-                    <p className="mb-4 text-purple-400 font-semibold text-sm">
-                      Role: {project.role}
-                    </p>
-                  )}
-
-                  <p className="mb-4 text-slate-300 text-sm leading-relaxed">{project.description}</p>
-
-                  {project.bullets && project.bullets.length > 0 && (
-                    <ul className="mb-6 space-y-2 text-sm text-slate-400 pl-1 list-none">
-                      {project.bullets.map((bullet, idx) => (
-                        <li key={idx} className="flex items-start gap-2">
-                          <span className="text-blue-400 mt-1 select-none">•</span>
-                          <span>{bullet}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  )}
-
-                  <div className="mb-6 flex flex-wrap gap-2">
-                    {project.tags.map((tag) => (
-                      <span
-                        key={`${project.id}-${tag}`}
-                        className="rounded-lg border border-slate-700 bg-slate-800 px-3 py-1 text-xs text-slate-300"
-                      >
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
-
-                  <div className="flex flex-wrap gap-4">
-                    {project.demoLink && (
-                      <a
-                        href={project.demoLink}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-2 rounded-full bg-linear-to-r from-blue-600 to-purple-600 px-5 py-2.5 text-sm font-medium text-white transition hover:from-blue-500 hover:to-purple-500"
-                      >
-                        <ExternalLink size={16} />
-                        Live Demo
-                      </a>
-                    )}
-                    {project.apkLink && (
-                      <a
-                        href={project.apkLink}
-                        download
-                        className="inline-flex items-center gap-2 rounded-full border border-slate-700 bg-slate-900 px-5 py-2.5 text-sm font-medium text-slate-200 transition hover:border-slate-600 hover:bg-slate-800"
-                        title="Download APK"
-                      >
-                        <Smartphone size={16} />
-                        Download APK
-                      </a>
-                    )}
-                    {project.githubLink && (
-                      <div className="flex items-center gap-2">
-                        <a
-                          href={project.githubLink}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-2 rounded-full border border-slate-700 px-5 py-2.5 text-sm font-medium text-slate-200 transition hover:border-slate-600 hover:bg-slate-800"
-                        >
-                          <GitBranch size={16} />
-                          View Code
-                        </a>
-                        {project.isPrivateGithub && (
-                          <span className="text-xs text-slate-500 italic bg-slate-900 border border-slate-800/80 px-2.5 py-1 rounded-md">
-                            (Private Repository)
-                          </span>
-                        )}
-                      </div>
-                    )}
-                  </div>
-                </div>
-              </div>
+              </motion.div>
             </motion.article>
-          ))}
-        </div>
+          );
+        })}
       </div>
     </div>
   );
